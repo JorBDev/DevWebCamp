@@ -3,6 +3,9 @@
 
     if (tagsInput) {
 
+        const tagsDiv = document.querySelector('#tags');
+        const tagsInputHidden = document.querySelector('[name="tags"]');
+
         let tags = [];
 
         // Escuchar los cambios en el input
@@ -18,11 +21,33 @@
 
                 tags = [...tags, e.target.value.trim()];
 
-                // Limpiar el input
-                tagsInput.value = '';
+                tagsInput.value = ''; // Limpiar el input
 
-                console.log(tags);
+                mostrarTags();
             }
+        }
+
+        function mostrarTags() {
+            tagsDiv.textContent = ''; // Limpiar el div de tags
+            tags.forEach(tag => {
+                const etiqueta = document.createElement('LI');
+                etiqueta.classList.add('formulario__tag');
+                etiqueta.textContent = tag;
+                etiqueta.ondblclick = eliminarTag;
+                tagsDiv.appendChild(etiqueta);
+            });
+            actualizarInputHidden();
+        }
+
+        function eliminarTag(e) {
+            e.target.remove(); // Eliminar el tag del DOM
+
+            tags = tags.filter(tag => tag !== e.target.textContent); // Eliminar el tag del array
+            actualizarInputHidden();
+        }
+
+        function actualizarInputHidden() {
+            tagsInputHidden.value = tags.toString();
         }
     }
 })() // IIFE
