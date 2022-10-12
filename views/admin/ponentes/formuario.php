@@ -21,7 +21,7 @@
             id="apellido"
             name="apellido"
             placeholder="Apellido Ponente"
-            value="<?php echo $ponente->nombre ?? ''; ?>"
+            value="<?php echo $ponente->apellido ?? ''; ?>"
         />
     </div>
 
