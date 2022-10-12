@@ -1,0 +1,14 @@
+@use 'base/mixins' as m;
+
+.auth {
+    @include m.contenedor-ms;
+
+}
+
+.auth__heading {
+
+}
+
+.auth__texto {
+    font-size: 2rem;
+}
