@@ -38,14 +38,14 @@
     </div>
 
     <div class="formulario__campo">
-        <label for="paise" class="formulario__label">Paise</label>
+        <label for="pais" class="formulario__label">Pais</label>
         <input
             type="text"
             class="formulario__input"
-            id="paise"
-            name="paise"
-            placeholder="Paise Ponente"
-            value="<?php echo $ponente->paise ?? ''; ?>"
+            id="pais"
+            name="pais"
+            placeholder="Pais Ponente"
+            value="<?php echo $ponente->pais ?? ''; ?>"
         />
     </div>
 

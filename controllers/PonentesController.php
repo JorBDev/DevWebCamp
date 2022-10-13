@@ -5,6 +5,7 @@ namespace Controllers;
 use MVC\Router;
 use Model\Ponente;
 use Intervention\Image\ImageManagerStatic as Image;
+use LengthException;
 
 class PonentesController{
 
@@ -38,13 +39,31 @@ class PonentesController{
                 $_POST['imagen'] = $nombre_imagen;
             }
 
+            // Eliminar propiedades vacias de un array asociativo
+            foreach($_POST['redes'] as $key => $value){
+                if($value === ''){
+                    unset($_POST['redes'][$key]);
+                }
+            }
+            // Converir array de redes a string
+            $_POST['redes'] = json_encode($_POST['redes'], JSON_UNESCAPED_SLASHES);
+
             $ponente->sincronizar($_POST);
 
             // Validar
             $alertas = $ponente->validar();
 
+            // Guardar el registro
             if( empty($alertas) ){
-                // $ponente->guardar();
+                // Guardar la imagen
+                $imagen_png->save($carpeta_imagenes . '/' . $nombre_imagen . '.png');
+                $imagen_webp->save($carpeta_imagenes . '/' . $nombre_imagen . '.webp');
+                // Guardar en la BD
+                $resultado = $ponente->guardar();
+
+                if($resultado){
+                    header('Location: /admin/ponentes');
+                }
             }
         }
 
