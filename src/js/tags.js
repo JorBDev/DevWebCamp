@@ -8,6 +8,12 @@
 
         let tags = [];
 
+        // Recupera los valores del input hidden
+        if (tagsInputHidden.value !== '') {
+            tags = tagsInputHidden.value.split(',');
+            mostrarTags();
+        }
+
         // Escuchar los cambios en el input
         tagsInput.addEventListener('keypress', guardarTag);
 

@@ -33,12 +33,13 @@
                                 Editar
                             </a>
 
-                            <form class="table__formulario" action="">
-                                <button class="table__accion table__accion--eliminar" type="submit">
-                                    <i class="fa-solid fa-trash"></i>
-                                    Eliminar
-                                </button>
-                            </form>
+                        <form method="POST" class="table__formulario" action="/admin/ponentes/eliminar">
+                            <input type="hidden" name="id" value="<?php echo $ponente->id; ?>">
+                            <button class="table__accion table__accion--eliminar" type="submit">
+                                <i class="fa-solid fa-trash"></i>
+                                Eliminar
+                            </button>
+                        </form>
                         </td>
                     </tr>
                 <?php } ?>
