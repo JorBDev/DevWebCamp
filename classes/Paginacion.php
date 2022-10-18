@@ -13,4 +13,66 @@ class Paginacion {
         $this->total_registros = (int) $total_registros;
     }
 
+    public function offset(){
+
+        return $this->registros_por_pagina * ($this->pagina_actual - 1);
+    }
+
+    public function total_paginas(){
+        return ceil($this->total_registros / $this->registros_por_pagina);
+        //ceil redondea hacia arriba
+    }
+
+    public function pagina_anterior() {
+        $anterior = $this->pagina_actual - 1;
+        // return ($anterior < 1) ? 1 : $anterior;
+        return ($anterior > 0) ? $anterior : false;
+    }
+
+    public function pagina_siguiente() {
+        $siguiente = $this->pagina_actual + 1;
+        // return ($siguiente > $this->total_paginas()) ? $this->total_paginas() : $siguiente;
+        return ($siguiente <= $this->total_paginas()) ? $siguiente : false;
+    }
+
+    public function enlace_anterior() {
+        $html = "";
+        if($this->pagina_anterior()){
+            $html = "<a class=\"paginacion__enlace paginacion__enlace--texto\" href=\"?page={$this->pagina_anterior()}\">&laquo; Anterior</a>";
+        }
+        return $html;
+    }
+
+    public function enlace_siguiente() {
+        $html = "";
+        if($this->pagina_siguiente()){
+            $html = "<a class=\"paginacion__enlace paginacion__enlace--texto\" href=\"?page={$this->pagina_siguiente()}\">Siguiente &raquo;</a>";
+        }
+        return $html;
+    }
+
+    public function paginacion() {
+        $html = '';
+        if($this->total_registros > 1) {
+            $html .= '<div class=\"paginacion\">';
+            $html .= $this->enlace_siguiente();
+            $html .= $this->enlace_anterior();
+            $html .= '</div>';
+        }
+        return $html;
+    }
+    /**
+     $pagina_actual = 1;
+     $registros_por_pagina = 10;
+     $total_registros = 100;
+     $paginaInicial = 1;
+     $paginaFinal = $total_registros / $registros_por_pagina; //Siempre redondear hacia arriba
+
+
+     $contador = $pagina_actual * $registros_por-pagina - ($registros_por_pagina + 1);
+     $cantidad_mostrar = $registros_por_pagina;
+     if($pagina_actual == paginaFinal) $cantidad_mostrar = $total_registros - $contador;
+
+
+     */
 }
