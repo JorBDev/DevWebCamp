@@ -51,28 +51,28 @@ class Paginacion {
         return $html;
     }
 
+    public function numeros_paginas() {
+        $html = '';
+        for($i = 1; $i <= $this->total_paginas(); $i++){
+            if($i == $this->pagina_actual){
+                $html .= "<span class=\"paginacion__enlace paginacion__enlace--actual\">{$i}</span>";
+            } else {
+                $html .= "<a class=\"paginacion__enlace paginacion__enlace--numero\" href=\"?page={$i}\">{$i}</a>";
+            }
+        }
+
+        return $html;
+    }
+
     public function paginacion() {
         $html = '';
         if($this->total_registros > 1) {
             $html .= '<div class="paginacion">';
             $html .= $this->enlace_anterior();
+            $html .= $this->numeros_paginas();
             $html .= $this->enlace_siguiente();
             $html .= '</div>';
         }
         return $html;
     }
-    /**
-     $pagina_actual = 1;
-     $registros_por_pagina = 10;
-     $total_registros = 100;
-     $paginaInicial = 1;
-     $paginaFinal = $total_registros / $registros_por_pagina; //Siempre redondear hacia arriba
-
-
-     $contador = $pagina_actual * $registros_por-pagina - ($registros_por_pagina + 1);
-     $cantidad_mostrar = $registros_por_pagina;
-     if($pagina_actual == paginaFinal) $cantidad_mostrar = $total_registros - $contador;
-
-
-     */
 }
