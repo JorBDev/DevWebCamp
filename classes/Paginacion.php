@@ -54,9 +54,9 @@ class Paginacion {
     public function paginacion() {
         $html = '';
         if($this->total_registros > 1) {
-            $html .= '<div class=\"paginacion\">';
-            $html .= $this->enlace_siguiente();
+            $html .= '<div class="paginacion">';
             $html .= $this->enlace_anterior();
+            $html .= $this->enlace_siguiente();
             $html .= '</div>';
         }
         return $html;
