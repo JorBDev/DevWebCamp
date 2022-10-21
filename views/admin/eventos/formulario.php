@@ -41,10 +41,17 @@
                 <div>
                     <label for="<?php echo strtolower($dia->nombre); ?>"><?php echo $dia->nombre; ?></label>
 
-                    <input type="radio" class="<?php echo strtolower($dia->nombre); ?>" name="dia" value="<?php echo $dia->id; ?>" />
+                    <input
+                        type="radio"
+                        class="<?php echo strtolower($dia->nombre); ?>"
+                        name="dia"
+                        value="<?php echo $dia->id; ?>"
+                    />
                 </div>
             <?php } ?>
         </div>
+
+        <input type="hidden" name="dia_id" value="">
     </div>
 
     <div id="horas" class="formulario__campo">
