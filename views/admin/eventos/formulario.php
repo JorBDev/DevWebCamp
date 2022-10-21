@@ -3,20 +3,32 @@
 
     <div class="formulario__campo">
         <label for="nombre" class="formulario__label">Nombre Evento</label>
-        <input type="text" class="formulario__input" id="nombre" name="nombre" placeholder="Nombre Evento" value="<?php echo $ponente->nombre ?? ''; ?>">
+        <input
+            type="text"
+            class="formulario__input"
+            id="nombre"
+            name="nombre"
+            placeholder="Nombre Evento"
+            value="<?php echo $evento->nombre ?? ''; ?>"
+        >
     </div>
 
     <div class="formulario__campo">
         <label for="descripcion" class="formulario__label">Descripción</label>
-        <textarea class="formulario__input" id="descripcion" name="descripcion" placeholder="Descripción Evento" value="<?php echo $ponente->nombre ?? ''; ?>" rows="8"></textarea>
+        <textarea
+            class="formulario__input"
+            id="descripcion"
+            name="descripcion"
+            placeholder="Descripción Evento"
+            rows="8"><?php echo $evento->descripcion ?? ''; ?></textarea>
     </div>
 
     <div class="formulario__campo">
-        <label for="categoria" class="formulario__label">Descripción</label>
+        <label for="categoria" class="formulario__label">Categoría o Tipo de Evento</label>
         <select class="formulario__select" id="categoria" name="categoria_id">
             <option value="">- Seleccionar -</option>
             <?php foreach ($categorias as $categoria) { ?>
-                <option value="<?php echo $categoria->id; ?>"><?php echo $categoria->nombre; ?></option>
+                <option <?php echo ($evento->categoria_id === $categoria->id) ? 'selected':''; ?> value="<?php echo $categoria->id; ?>"><?php echo $categoria->nombre; ?></option>
             <?php } ?>
         </select>
     </div>
@@ -66,8 +78,9 @@
             min="1"
             class="formulario__input"
             id="disponibles"
-            name="dispobibles"
+            name="disponibles"
             placeholder="Ej. 20"
+            value="<?php echo $evento->disponibles ?? ''; ?>"
         >
     </div>
 </fieldset>
