@@ -26,13 +26,32 @@
     </div>
 
     <div class="formulario__campo">
-        <label for="descripcion" class="formulario__label">Descripción</label>
+        <label for="categoria" class="formulario__label">Descripción</label>
         <select class="formulario__select" id="categoria" name="categoria_id">
             <option value="">- Seleccionar -</option>
             <?php foreach($categorias as $categoria){ ?>
                 <option value="<?php echo $categoria->id; ?>"><?php echo $categoria->nombre; ?></option>
             <?php } ?>
         </select>
+    </div>
+
+    <div class="formulario__campo">
+        <label for="categoria" class="formulario__label">Selecciona el Día</label>
+
+        <div class="formulario__radio">
+            <?php foreach( $dias as $dia) { ?>
+                <div>
+                    <label for="<?php echo strtolower($dia->nombre); ?>"><?php echo $dia->nombre; ?></label>
+
+                    <input
+                        type="radio"
+                        class="<?php echo strtolower($dia->nombre); ?>"
+                        name="dia"
+                        value="<?php echo $dia->id; ?>"
+                    />
+                </div>
+            <?php } ?>
+        </div>
     </div>
 
 </fieldset>
