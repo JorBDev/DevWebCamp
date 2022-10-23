@@ -148,7 +148,7 @@ class ActiveRecord {
             }
         }
         $resultado = self::consultarSQL($query);
-        return array_shift( $resultado ) ;
+        return $resultado;
     }
 
     // Traer un total de registro de una tabla

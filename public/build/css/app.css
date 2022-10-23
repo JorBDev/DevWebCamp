@@ -518,6 +518,16 @@ h3 {
   background-color: #007df4;
   color: #FFFFFF;
 }
+.horas__hora--deshabilitada {
+  color: #64748B;
+  border: 1px solid #64748B;
+  opacity: 0.5;
+}
+.horas__hora--deshabilitada:hover {
+  cursor: not-allowed;
+  background-color: transparent;
+  color: #64748B;
+}
 
 .header {
   min-height: 60rem;
