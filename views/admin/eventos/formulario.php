@@ -58,11 +58,12 @@
         <label for="hora" class="formulario__label">Selecciona Hora</label>
         <ul class="horas">
             <?php foreach ($horas as $hora) { ?>
-                <li class="horas__hora"><?php echo $hora->hora; ?></li>
+                <li data-hora-id="<?php echo $hora->id; ?>" class="horas__hora"><?php echo $hora->hora; ?></li>
             <?php } ?>
         </ul>
-    </div>
 
+        <input type="hidden" name="hora_id" value="">
+    </div>
 </fieldset>
 
 <fieldset class="formulario__fieldset">
