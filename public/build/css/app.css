@@ -514,6 +514,10 @@ h3 {
   background-color: #007df4;
   color: #FFFFFF;
 }
+.horas__hora--seleccionada {
+  background-color: #007df4;
+  color: #FFFFFF;
+}
 
 .header {
   min-height: 60rem;
