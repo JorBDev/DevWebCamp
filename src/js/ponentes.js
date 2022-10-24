@@ -5,6 +5,8 @@
         let ponentes = [];
         let ponentesFiltrados = [];
 
+        const inputHiddenPonente = document.querySelector('[name="ponente_id"]');
+
         obtenerPonentes();
 
         ponentesInput.addEventListener('input', buscarPonentes);
@@ -29,6 +31,7 @@
 
         function buscarPonentes(e) {
             const busqueda = e.target.value;
+            inputHiddenPonente.value = '';
 
             if(busqueda.length >= 3) {
                 const expresion = new RegExp(busqueda, 'i'); // i = No importa si es mayuscula o minuscula
@@ -54,6 +57,7 @@
                     ponenteHTML.classList.add('listado-ponentes__ponente');
                     ponenteHTML.textContent = ponente.nombre;
                     ponenteHTML.dataset.id = ponente.id;
+                    ponenteHTML.onclick = seleccionarPonente;
 
                     // Añadir al DOM
                     listadoPonentes.appendChild(ponenteHTML);
@@ -65,6 +69,21 @@
                 noResultados.textContent = 'No hay resultados';
                 listadoPonentes.appendChild(noResultados);
             }
+        }
+
+        function seleccionarPonente(e) {
+            const ponente = e.target;
+
+            // Remover la clase previamente seleccionada
+            const seleccionado = document.querySelector('.listado-ponentes__ponente--seleccionado');
+            if (seleccionado) {
+                seleccionado.classList.remove('listado-ponentes__ponente--seleccionado');
+            }
+
+            ponente.classList.add('listado-ponentes__ponente--seleccionado');
+
+            // Añadir el ID del ponente al input oculto
+            inputHiddenPonente.value = ponente.dataset.id;
         }
 
         function limpiarHTML(etiqueta) {
