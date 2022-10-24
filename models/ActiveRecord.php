@@ -110,6 +110,14 @@ class ActiveRecord {
         return $resultado;
     }
 
+    // Obtener todos los Registro de x columnas de la tabla
+    public static function allColumnas($columnas = [], $orden = 'DESC') {
+        $columnas = implode(', ', $columnas);
+        $query = "SELECT ${columnas} FROM " . static::$tabla . " ORDER BY id ${orden}";
+        $resultado = self::consultarSQL($query);
+        return $resultado;
+    }
+
     // Busca un registro por su id
     public static function find($id) {
         $query = "SELECT * FROM " . static::$tabla  ." WHERE id = ${id}";
