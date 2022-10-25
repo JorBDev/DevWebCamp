@@ -159,6 +159,16 @@ class ActiveRecord {
         return $resultado;
     }
 
+    // Busqueda Where con Múltiples opciones y Columnas
+    public static function whereArrayColumnas($columnas = [],$array = []) {
+        $columnas = implode(', ', $columnas);
+        $query = "SELECT ${columnas} FROM " . static::$tabla . " WHERE ";
+        $array = implode(', ', $array);
+        $query .= "id IN (${array})";
+        $resultado = self::consultarSQL($query);
+        return $resultado;
+    }
+
     // Traer un total de registro de una tabla
     public static function total() {
         $query = "SELECT COUNT(*) FROM " . static::$tabla;
