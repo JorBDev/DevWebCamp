@@ -1,0 +1,36 @@
+@use 'base/mixins' as m;
+@use 'base/variables' as v;
+
+.paquetes {
+
+    &__grid {
+        @include m.contenedor;
+        @include m.grid(1, 3rem);
+        @include m.tablet {
+            @include m.grid(3, 3rem);
+            align-items: flex-start;
+        }
+    }
+}
+
+.paquete {
+    @include m.card;
+    &:nth-child(2) {
+        order: -1;// Para que el segundo elemento se muestre primero
+        @include m.tablet {
+            order: unset; // Para que el segundo elemento se muestre donde estaba
+        }
+    }
+
+    &__lista {
+        @include m.reset-lista;
+        line-height: 2;
+    }
+    &__precio {
+        font-size: 6rem;
+        margin-top: 3rem;
+        color: v.$azul;
+        font-weight: v.$black;
+        text-align: center;
+    }
+}
