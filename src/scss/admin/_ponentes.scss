@@ -22,4 +22,8 @@
             color: v.$blanco;
         }
     }
+    &__no-resultados {
+        text-align: center;
+        color: v.$rojo;
+    }
 }

@@ -8,7 +8,6 @@
         const inputHiddenPonente = document.querySelector('[name="ponente_id"]');
 
         obtenerPonentes();
-
         ponentesInput.addEventListener('input', buscarPonentes);
 
         async function obtenerPonentes() {
@@ -88,7 +87,6 @@
 
         function limpiarHTML(etiqueta) {
             while (etiqueta.firstChild) {
-                console.log('Limpieza');
                 etiqueta.firstChild.remove();
             }
         }

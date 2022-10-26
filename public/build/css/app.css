@@ -1062,4 +1062,8 @@ h3 {
   background-color: #007df4;
   color: #FFFFFF;
 }
+.listado-ponentes__no-resultados {
+  text-align: center;
+  color: rgb(169, 0, 0);
+}
 /*# sourceMappingURL=app.css.map */
