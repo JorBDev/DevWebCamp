@@ -448,6 +448,31 @@ h3 {
   text-align: center;
 }
 
+.agenda {
+  padding: 5rem 0;
+  /**
+      max-width: 120rem;
+      width: 95%;
+      Toma maximo 120rem pero si no llega a ese ancho, se ajusta al 95% para dejar espacio a los laterales
+  */
+  width: min(95%, 140rem);
+  margin: 0 auto;
+}
+
+.eventos__heading {
+  color: #007df4;
+  margin: 5rem 0;
+  text-align: left;
+  font-size: clamp(2rem, -0.8rem + 8vm, 6rem);
+}
+.eventos__fecha {
+  color: #64748B;
+  margin: 3rem 0 1rem 0;
+}
+.eventos--workshops .eventos__heading {
+  color: #00c8c2;
+}
+
 .formulario {
   display: flex;
   flex-direction: column;
