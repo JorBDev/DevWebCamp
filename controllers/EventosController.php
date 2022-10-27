@@ -42,7 +42,7 @@ class EventosController
                 "1" => "Viernes",
                 "2" => "Sabado",
             );
-            $hora = array(
+            $hora = [
                 "1" => "10:00 - 10:55",
                 "2" => "11:00 - 11:55",
                 "3" => "12:00 - 12:55",
@@ -51,7 +51,7 @@ class EventosController
                 "6" => "17:00 - 17:55",
                 "7" => "18:00 - 18:55",
                 "8" => "19:00 - 19:55",
-            );
+            ];
 
             // Remplazamos los id's por los valores del diccionario y almacenamos los id's de los ponentes
             foreach($eventos as $evento){
