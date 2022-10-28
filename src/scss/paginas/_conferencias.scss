@@ -25,6 +25,11 @@
             color: v.$secundario;
         }
     }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+        color: rgba(v.$blanco, .5);
+    }
 }
 
 .evento {
@@ -36,12 +41,23 @@
         border-radius: 1rem;
         background-color: v.$azul;
         color: v.$blanco;
-
+        // Poner las tarjetas del mismo tamaño
+        // min-height: 260px;
+        // display: flex;
+        // flex-direction: column;
+        // justify-content: space-between;
         &:hover {
             background-color: darken(v.$azul, 10%);
         }
     }
-
+    &__nombre {
+        font-size: 2rem;
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 1; // Limita el texto a 2 lineas
+        -webkit-box-orient: vertical; // Orienta el texto verticalmente
+        overflow: hidden; // Oculta el texto que sobrepasa las 2 lineas
+    }
     &__introduccion {
         font-size: 1.6rem;
         display: -webkit-box;

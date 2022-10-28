@@ -6,114 +6,70 @@
         <h3 class="eventos__heading">&lt;Conferencias /></h3>
 
         <p class="eventos__fecha">Viernes 28 de Octubre</p>
-        <div class="eventos__listado">
-            <?php foreach ($eventos['conferencias_v'] as $evento) { ?>
-                <div class="evento">
-                    <p class="evento__hora"><?php echo $evento->hora; ?></p>
+        <div class="eventos__listado slider swiper">
+            <div class="swiper-wrapper">
+                <?php foreach ($eventos['conferencias_v'] as $evento) { ?>
+                    <div class="evento swiper-slide">
+                        <p class="evento__hora"><?php echo $evento->hora; ?></p>
 
-                    <div class="evento__informacion">
-                        <h4 class="evento__nombre"><?php echo $evento->nombre; ?></h4>
+                        <div class="evento__informacion">
+                            <h4 class="evento__nombre"><?php echo $evento->nombre; ?></h4>
 
-                        <p class="evento__introduccion"><?php echo $evento->descripcion; ?></p>
+                            <p class="evento__introduccion"><?php echo $evento->descripcion; ?></p>
 
-                        <div class="evento__auto-info">
-                            <picture>
-                                <source srcset="img/speakers/<?php echo $evento->ponente->imagen; ?>.webp" type="image/webp">
-                                <source srcset="img/speakers/<?php echo $evento->ponente->imagen; ?>.png" type="image/png">
-                                <img class="evento__imagen-autor" loading="lazy" width="200" height="300" src="img/speakers/<?php echo $evento->ponente->imagen; ?>.png" alt="Imagen Ponente">
-                            </picture>
+                            <div class="evento__auto-info">
+                                <picture>
+                                    <source srcset="img/speakers/<?php echo $evento->ponente->imagen; ?>.webp" type="image/webp">
+                                    <source srcset="img/speakers/<?php echo $evento->ponente->imagen; ?>.png" type="image/png">
+                                    <img class="evento__imagen-autor" loading="lazy" width="200" height="300" src="img/speakers/<?php echo $evento->ponente->imagen; ?>.png" alt="Imagen Ponente">
+                                </picture>
+                            </div>
+
+                            <p class="evento__autor-nombre">
+                                <?php echo $evento->ponente->nombre . " " . $evento->ponente->apellido; ?>
+                            </p>
                         </div>
-
-                        <p class="evento__autor-nombre">
-                            <?php echo $evento->ponente->nombre . " " . $evento->ponente->apellido; ?>
-                        </p>
                     </div>
-                </div>
-            <?php } ?>
+                <?php } ?>
+            </div> <!-- .swiper-wrapper -->
+
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div> <!-- .eventos__listado -->
+
+        <p class="eventos__fecha">Sábado 29 de Octubre</p>
+        <div class="eventos__listado slider swiper">
+            <div class="swiper-wrapper">
+                <?php foreach ($eventos['conferencias_s'] as $evento) { ?>
+                    <div class="evento swiper-slide">
+
+                    </div>
+                <?php } ?>
+            </div>
+        </div>
+        <div class="eventos eventos--workshops">
+            <h3 class="eventos__heading">&lt;Workshops /></h3>
+
+            <p class="eventos__fecha">Viernes 28 de Octubre</p>
+            <div class="eventos__listado slider swiper">
+                <div class="swiper-wrapper">
+                <?php foreach ($eventos['workshops_v'] as $evento) { ?>
+                    <div class="evento swiper-slide">
+
+                    </div>
+                <?php } ?>
+            </div>
         </div>
 
         <p class="eventos__fecha">Sábado 29 de Octubre</p>
-        <div class="eventos__listado">
-            <?php foreach ($eventos['conferencias_s'] as $evento) { ?>
-                <div class="evento">
-                    <p class="evento__hora"><?php echo $evento->hora; ?></p>
+        <div class="eventos__listado slider swiper">
+            <div class="swiper-wrapper">
+                <?php foreach ($eventos['workshops_s'] as $evento) { ?>
+                    <div class="evento swiper-slide">
 
-                    <div class="evento__informacion">
-                        <h4 class="evento__nombre"><?php echo $evento->nombre; ?></h4>
-
-                        <p class="evento__introduccion"><?php echo $evento->descripcion; ?></p>
-
-                        <div class="evento__auto-info">
-                            <picture>
-                                <source srcset="img/speakers/<?php echo $evento->ponente->imagen; ?>.webp" type="image/webp">
-                                <source srcset="img/speakers/<?php echo $evento->ponente->imagen; ?>.png" type="image/png">
-                                <img class="evento__imagen-autor" loading="lazy" width="200" height="300" src="img/speakers/<?php echo $evento->ponente->imagen; ?>.png" alt="Imagen Ponente">
-                            </picture>
-                        </div>
-
-                        <p class="evento__autor-nombre">
-                            <?php echo $evento->ponente->nombre . " " . $evento->ponente->apellido; ?>
-                        </p>
                     </div>
-                </div>
-            <?php } ?>
+                <?php } ?>
+            </div>
         </div>
-    </div>
-    <div class="eventos eventos--workshops">
-        <h3 class="eventos__heading">&lt;Workshops /></h3>
-
-        <p class="eventos__fecha">Viernes 28 de Octubre</p>
-        <div class="eventos__listado">
-            <?php foreach ($eventos['workshops_v'] as $evento) { ?>
-                <div class="evento">
-                    <p class="evento__hora"><?php echo $evento->hora; ?></p>
-
-                    <div class="evento__informacion">
-                        <h4 class="evento__nombre"><?php echo $evento->nombre; ?></h4>
-
-                        <p class="evento__introduccion"><?php echo $evento->descripcion; ?></p>
-
-                        <div class="evento__auto-info">
-                            <picture>
-                                <source srcset="img/speakers/<?php echo $evento->ponente->imagen; ?>.webp" type="image/webp">
-                                <source srcset="img/speakers/<?php echo $evento->ponente->imagen; ?>.png" type="image/png">
-                                <img class="evento__imagen-autor" loading="lazy" width="200" height="300" src="img/speakers/<?php echo $evento->ponente->imagen; ?>.png" alt="Imagen Ponente">
-                            </picture>
-                        </div>
-
-                        <p class="evento__autor-nombre">
-                            <?php echo $evento->ponente->nombre . " " . $evento->ponente->apellido; ?>
-                        </p>
-                    </div>
-                </div>
-            <?php } ?>
-        </div>
-
-        <p class="eventos__fecha">Sábado 29 de Octubre</p>
-        <div class="eventos__listado">
-            <?php foreach ($eventos['workshops_s'] as $evento) { ?>
-                <div class="evento">
-                    <p class="evento__hora"><?php echo $evento->hora; ?></p>
-
-                    <div class="evento__informacion">
-                        <h4 class="evento__nombre"><?php echo $evento->nombre; ?></h4>
-
-                        <p class="evento__introduccion"><?php echo $evento->descripcion; ?></p>
-
-                        <div class="evento__auto-info">
-                            <picture>
-                                <source srcset="img/speakers/<?php echo $evento->ponente->imagen; ?>.webp" type="image/webp">
-                                <source srcset="img/speakers/<?php echo $evento->ponente->imagen; ?>.png" type="image/png">
-                                <img class="evento__imagen-autor" loading="lazy" width="200" height="300" src="img/speakers/<?php echo $evento->ponente->imagen; ?>.png" alt="Imagen Ponente">
-                            </picture>
-                        </div>
-
-                        <p class="evento__autor-nombre">
-                            <?php echo $evento->ponente->nombre . " " . $evento->ponente->apellido; ?>
-                        </p>
-                    </div>
-                </div>
-            <?php } ?>
-        </div>
-    </div>
+    </div> <!-- .eventos -->
 </main>

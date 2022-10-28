@@ -39,11 +39,20 @@ function css() {
 function javascript() {
     return src(paths.js)
         .pipe(webpack({
+            module: {
+                rules: [ // Aquí van los loaders o reglas
+                    {
+                        test: /\.css$/i,// Expresión regular para identificar los archivos que se van a transformar, en este caso los archivos que terminen en .css
+                        use: ['style-loader', 'css-loader'], // Los loaders que se van a aplicar
+                    }
+                ]
+            },
             mode: 'production',// Modo de desarrollo, para que no agregue codigo innecesario
+            watch: true, // Para que se ejecute cada vez que se guarde un archivo
             entry: './src/js/app.js',// Archivo de entrada
         }))
         .pipe(sourcemaps.init())
-        .pipe(concat('bundle.js'))
+        // .pipe(concat('bundle.js'))
         .pipe(terser())
         .pipe(sourcemaps.write('.'))
         .pipe(rename({ suffix: '.min' }))
