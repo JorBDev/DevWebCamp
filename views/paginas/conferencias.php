@@ -9,27 +9,7 @@
         <div class="eventos__listado slider swiper">
             <div class="swiper-wrapper">
                 <?php foreach ($eventos['conferencias_v'] as $evento) { ?>
-                    <div class="evento swiper-slide">
-                        <p class="evento__hora"><?php echo $evento->hora; ?></p>
-
-                        <div class="evento__informacion">
-                            <h4 class="evento__nombre"><?php echo $evento->nombre; ?></h4>
-
-                            <p class="evento__introduccion"><?php echo $evento->descripcion; ?></p>
-
-                            <div class="evento__auto-info">
-                                <picture>
-                                    <source srcset="img/speakers/<?php echo $evento->ponente->imagen; ?>.webp" type="image/webp">
-                                    <source srcset="img/speakers/<?php echo $evento->ponente->imagen; ?>.png" type="image/png">
-                                    <img class="evento__imagen-autor" loading="lazy" width="200" height="300" src="img/speakers/<?php echo $evento->ponente->imagen; ?>.png" alt="Imagen Ponente">
-                                </picture>
-                            </div>
-
-                            <p class="evento__autor-nombre">
-                                <?php echo $evento->ponente->nombre . " " . $evento->ponente->apellido; ?>
-                            </p>
-                        </div>
-                    </div>
+                    <?php include __DIR__ . '../../templates/evento.php'; ?>
                 <?php } ?>
             </div> <!-- .swiper-wrapper -->
 
@@ -41,35 +21,37 @@
         <div class="eventos__listado slider swiper">
             <div class="swiper-wrapper">
                 <?php foreach ($eventos['conferencias_s'] as $evento) { ?>
-                    <div class="evento swiper-slide">
-
-                    </div>
+                    <?php include __DIR__ . '../../templates/evento.php'; ?>
                 <?php } ?>
             </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
         </div>
-        <div class="eventos eventos--workshops">
-            <h3 class="eventos__heading">&lt;Workshops /></h3>
+    </div> <!-- .eventos -->
 
-            <p class="eventos__fecha">Viernes 28 de Octubre</p>
-            <div class="eventos__listado slider swiper">
-                <div class="swiper-wrapper">
+    <div class="eventos eventos--workshops">
+        <h3 class="eventos__heading">&lt;Workshops /></h3>
+
+        <p class="eventos__fecha">Viernes 28 de Octubre</p>
+        <div class="eventos__listado slider swiper">
+            <div class="swiper-wrapper">
                 <?php foreach ($eventos['workshops_v'] as $evento) { ?>
-                    <div class="evento swiper-slide">
-
-                    </div>
+                    <?php include __DIR__ . '../../templates/evento.php'; ?>
                 <?php } ?>
             </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
         </div>
 
         <p class="eventos__fecha">Sábado 29 de Octubre</p>
         <div class="eventos__listado slider swiper">
             <div class="swiper-wrapper">
                 <?php foreach ($eventos['workshops_s'] as $evento) { ?>
-                    <div class="evento swiper-slide">
-
-                    </div>
+                    <?php include __DIR__ . '../../templates/evento.php'; ?>
                 <?php } ?>
             </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
         </div>
     </div> <!-- .eventos -->
 </main>
