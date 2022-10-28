@@ -10,9 +10,17 @@ class PaginasController {
         $eventos = Evento::ordenar('hora_id', 'ASC');
         $eventos_formateados = PaginasController::formatearEventos($eventos);
 
+        // Obtener el total de cada bloque
+        $ponentes = Ponente::total();
+        $conferencias = Evento::total('categoria_id', 1);
+        $workshops = Evento::total('categoria_id', 2);
+
         $router->render('paginas/index', [
             'titulo' => 'Inicio',
-            'eventos' => $eventos_formateados
+            'eventos' => $eventos_formateados,
+            'ponentes' => $ponentes,
+            'conferencias' => $conferencias,
+            'workshops' => $workshops
         ]);
     }
     public static function evento(Router $router) {
