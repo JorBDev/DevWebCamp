@@ -7,10 +7,12 @@ use Model\Ponente;
 
 class PaginasController {
     public static function index(Router $router) {
-
+        $eventos = Evento::ordenar('hora_id', 'ASC');
+        $eventos_formateados = PaginasController::formatearEventos($eventos);
 
         $router->render('paginas/index', [
-            'titulo' => 'Inicio'
+            'titulo' => 'Inicio',
+            'eventos' => $eventos_formateados
         ]);
     }
     public static function evento(Router $router) {
@@ -30,8 +32,30 @@ class PaginasController {
     public static function conferencias(Router $router) {
 
         $eventos = Evento::ordenar('hora_id','ASC');
+        $eventos_formateados = PaginasController::formatearEventos($eventos);
+
+        $router->render('paginas/conferencias', [
+            'titulo' => 'Conferencias y Workshops',
+            'eventos' => $eventos_formateados
+        ]);
+    }
+
+    // Funcion para formatear los eventos
+    public static function formatearEventos($eventos) {
 
         $eventos_formateados = [];
+        $evento_formateado = [
+            'titulo' => '',
+            'dia' => '',
+            'hora' => '',
+            'categoria' => '',
+            'descripcion' => '',
+            'ponente' => [
+                'nombre' => '',
+                'apellido' => '',
+                'imagen' => ''
+            ]
+        ];
         // Diccionario horas
         $hora = [
             "1" => "10:00 - 10:55",
@@ -47,46 +71,52 @@ class PaginasController {
         // Objeto para formatear los eventos
         $ifCategoriaDia = [
             '1' => [
-                '1' => function ($evento) {
-                    $evento->categoria = "Conferencia";
-                    $evento->dia = "Viernes";
+                '1' => function ($evento_formateado) {
+                    $evento_formateado['categoria'] = "Conferencia";
+                    $evento_formateado['dia'] = "Viernes";
                     $nombreArray = "conferencias_v";
-                    return [$nombreArray, $evento];
+                    return [$nombreArray, $evento_formateado];
                 },
-                '2' => function ($evento) {
-                    $evento->categoria = "Conferencia";
-                    $evento->dia = "Sábado";
+                '2' => function ($evento_formateado) {
+                    $evento_formateado['categoria'] = "Conferencia";
+                    $evento_formateado['dia'] = "Sábado";
                     $nombreArray = "conferencias_s";
-                    return [$nombreArray, $evento];
+                    return [$nombreArray, $evento_formateado];
                 },
             ],
             '2' => [
-                '1' => function ($evento) {
-                    $evento->categoria = "Workshop";
-                    $evento->dia = "Viernes";
+                '1' => function ($evento_formateado) {
+                    $evento_formateado['categoria'] = "Workshop";
+                    $evento_formateado['dia'] = "Viernes";
                     $nombreArray = "workshops_v";
-                    return [$nombreArray, $evento];
+                    return [$nombreArray, $evento_formateado];
                 },
-                '2' => function ($evento) {
-                    $evento->categoria = "Workshop";
-                    $evento->dia = "Sábado";
+                '2' => function ($evento_formateado) {
+                    $evento_formateado['categoria'] = "Workshop";
+                    $evento_formateado['dia'] = "Sábado";
                     $nombreArray = "workshops_s";
-                    return [$nombreArray, $evento];
+                    return [$nombreArray, $evento_formateado];
                 },
             ],
         ];
-        foreach($eventos as $evento) {
-            $evento->hora = $hora[$evento->hora_id];
+        foreach ($eventos as $evento) {
+
             $evento->ponente = Ponente::find($evento->ponente_id);
-            // $evento->ponente_id = Ponente::whereArrayColumnas(['nombre','imagen'],[$evento->ponente_id]);
-            $resultado = $ifCategoriaDia[$evento->categoria_id][$evento->dia_id]($evento);
+
+            // Informacion Ponente
+            $evento_formateado['ponente']['nombre'] = $evento->ponente->nombre;
+            $evento_formateado['ponente']['apellido'] = $evento->ponente->apellido;
+            $evento_formateado['ponente']['imagen'] = $evento->ponente->imagen;
+
+            // Informacion Evento
+            $evento_formateado['titulo'] = $evento->nombre;
+            $evento_formateado['descripcion'] = $evento->descripcion;
+            $evento_formateado['hora'] = $hora[$evento->hora_id];
+
+            //Retornar el nombre del array y el dia y categoria del evento formateado
+            $resultado = $ifCategoriaDia[$evento->categoria_id][$evento->dia_id]($evento_formateado);
             $eventos_formateados[$resultado[0]][] = $resultado[1];
         }
-        // debuguear($eventos_formateados);
-        $router->render('paginas/conferencias', [
-            'titulo' => 'Conferencias y Workshops',
-            'eventos' => $eventos_formateados
-        ]);
+        return $eventos_formateados;
     }
-
 }
