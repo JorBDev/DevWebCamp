@@ -11,16 +11,21 @@ class PaginasController {
         $eventos_formateados = PaginasController::formatearEventos($eventos);
 
         // Obtener el total de cada bloque
-        $ponentes = Ponente::total();
-        $conferencias = Evento::total('categoria_id', 1);
-        $workshops = Evento::total('categoria_id', 2);
+        $ponentesTotal = Ponente::total();
+        $conferenciasTotal = Evento::total('categoria_id', 1);
+        $workshopsTotal = Evento::total('categoria_id', 2);
+
+        // Obtener todos los ponentes
+        $ponentes = Ponente::all();
+
 
         $router->render('paginas/index', [
             'titulo' => 'Inicio',
             'eventos' => $eventos_formateados,
-            'ponentes' => $ponentes,
-            'conferencias' => $conferencias,
-            'workshops' => $workshops
+            'ponentesTotal' => $ponentesTotal,
+            'conferenciasTotal' => $conferenciasTotal,
+            'workshopsTotal' => $workshopsTotal,
+            'ponentes' => $ponentes
         ]);
     }
     public static function evento(Router $router) {
