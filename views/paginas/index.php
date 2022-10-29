@@ -31,45 +31,47 @@ include_once __DIR__ . '/conferencias.php';
     <h2 class="speakers__heading">Speakers</h2>
     <p class="speakers__descripcion">Conoce a nuestros expertos de DevWebCamp</p>
 
-    <?php foreach ($ponentes as $ponente) { ?>
-        <div class="speaker">
-            <picture>
-                <source srcset="img/speakers/<?php echo $ponente->imagen  ?>.webp" type="image/webp">
-                <source srcset="img/speakers/<?php echo $ponente->imagen  ?>.png" type="image/png">
-                <img class="speaker__imagen" loading="lazy" width="200" height="300" src="img/speakers/<?php echo $ponente->imagen  ?>.jpg" alt="Imagen Ponente">
-            </picture>
-            <div class="speaker__informacion">
-                <h4 class="speaker__nombre">
-                    <?php echo $ponente->nombre . ' ' . $ponente->apellido; ?>
-                </h4>
+    <div class="speakers__grid">
+        <?php foreach ($ponentes as $ponente) { ?>
+            <div class="speaker">
+                <picture>
+                    <source srcset="img/speakers/<?php echo $ponente->imagen  ?>.webp" type="image/webp">
+                    <source srcset="img/speakers/<?php echo $ponente->imagen  ?>.png" type="image/png">
+                    <img class="speaker__imagen" loading="lazy" width="200" height="300" src="img/speakers/<?php echo $ponente->imagen  ?>.jpg" alt="Imagen Ponente">
+                </picture>
+                <div class="speaker__informacion">
+                    <h4 class="speaker__nombre">
+                        <?php echo $ponente->nombre . ' ' . $ponente->apellido; ?>
+                    </h4>
 
-                <p class="speaker__ubicacion">
-                    <?php echo $ponente->ciudad . ' ' . $ponente->pais; ?>
-                </p>
+                    <p class="speaker__ubicacion">
+                        <?php echo $ponente->ciudad . ' ' . $ponente->pais; ?>
+                    </p>
 
-                <nav class="speaker__sociales">
-                    <?php
-                    $redes = json_decode($ponente->redes);
-                    foreach ($redes as $key => $value) {
-                        if (!$value) continue;
-                    ?>
-                        <a class="speaker__enlace" rel="noopener noreferrer" target="_blank" href="<?php echo $value; ?>">
-                            <span class="speaker__ocultar"><?php echo $key; ?></span>
-                        </a>
+                    <nav class="speaker-sociales">
+                        <?php
+                        $redes = json_decode($ponente->redes);
+                        foreach ($redes as $key => $value) {
+                            if (!$value) continue;
+                        ?>
+                            <a class="speaker-sociales__enlace" rel="noopener noreferrer" target="_blank" href="<?php echo $value; ?>">
+                                <span class="speaker-sociales__ocultar"><?php echo $key; ?></span>
+                            </a>
 
-                    <?php } ?>
-                </nav>
+                        <?php } ?>
+                    </nav>
 
-                <ul class="speaker__listado">
-                    <?php $tags = explode(',', $ponente->tags);
-                    foreach ($tags as $tag) { ?>
-                        <li class="speaker__skill">
-                            <?php echo $tag; ?>
-                        </li>
-                    <?php } ?>
-                </ul>
+                    <ul class="speaker__listado-skills">
+                        <?php $tags = explode(',', $ponente->tags);
+                        foreach ($tags as $tag) { ?>
+                            <li class="speaker__skill">
+                                <?php echo $tag; ?>
+                            </li>
+                        <?php } ?>
+                    </ul>
+                </div>
+
             </div>
-
-        </div>
-    <?php } ?>
+        <?php } ?>
+    </div>
 </section>
