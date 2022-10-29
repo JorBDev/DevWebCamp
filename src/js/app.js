@@ -1,4 +1,5 @@
 import './horas.js';
-import './ponentes';
+import './ponentes.js';
 import './tags.js';
-import './slider';
+import './slider.js';
+import './mapa.js';

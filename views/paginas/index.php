@@ -75,3 +75,5 @@ include_once __DIR__ . '/conferencias.php';
         <?php } ?>
     </div>
 </section>
+
+<div class="mapa" id="mapa"></div>
