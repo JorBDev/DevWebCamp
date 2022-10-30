@@ -77,3 +77,30 @@ include_once __DIR__ . '/conferencias.php';
 </section>
 
 <div class="mapa" id="mapa"></div>
+
+<section class="boletos">
+    <h2 class="boletos__heading">Boletos & Precios</h2>
+    <p class="boletos__descripcion">Precios para DevWebCamp</p>
+
+    <div class="boletos__grid">
+        <div class="boleto boleto--presencial">
+            <h4 class="boleto__logo">&#60;DevWebCamp /></h4>
+            <p class="boleto__plan">Presencial</p>
+            <p class="boleto__precio">$199</p>
+        </div>
+        <div class="boleto boleto--virtual">
+            <h4 class="boleto__logo">&#60;DevWebCamp /></h4>
+            <p class="boleto__plan">Vitual</p>
+            <p class="boleto__precio">$49</p>
+        </div>
+        <div class="boleto boleto--gratis">
+            <h4 class="boleto__logo">&#60;DevWebCamp /></h4>
+            <p class="boleto__plan">Gratis</p>
+            <p class="boleto__precio">Gratis - $0</p>
+        </div>
+    </div>
+
+    <div class="boleto__enlace-contenedor">
+        <a href="/paquetes" class="boleto__enlace">Ver Paquetes</a>
+    </div>
+</section>
