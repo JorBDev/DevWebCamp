@@ -19,6 +19,8 @@ const terser = require('gulp-terser-js');
 const concat = require('gulp-concat');
 const rename = require('gulp-rename')
 
+// Webpack
+const webpack = require('webpack-stream'); // Definir los paths
 
 const paths = {
     scss: 'src/scss/**/*.scss',
@@ -29,18 +31,32 @@ function css() {
     return src(paths.scss)
         .pipe( sourcemaps.init())
         .pipe( sass({outputStyle: 'expanded'}))
-        // .pipe( postcss([autoprefixer(), cssnano()]))
+        .pipe( postcss([autoprefixer(), cssnano()]))
         .pipe( sourcemaps.write('.'))
         .pipe(  dest('public/build/css') );
 }
+
 function javascript() {
     return src(paths.js)
-      .pipe(sourcemaps.init())
-      .pipe(concat('bundle.js'))
-      .pipe(terser())
-      .pipe(sourcemaps.write('.'))
-      .pipe(rename({ suffix: '.min' }))
-      .pipe(dest('./public/build/js'))
+        .pipe(webpack({
+            module: {
+                rules: [ // Aquí van los loaders o reglas
+                    {
+                        test: /\.css$/i,// Expresión regular para identificar los archivos que se van a transformar, en este caso los archivos que terminen en .css
+                        use: ['style-loader', 'css-loader'], // Los loaders que se van a aplicar
+                    }
+                ]
+            },
+            mode: 'production',// Modo de desarrollo, para que no agregue codigo innecesario
+            watch: true, // Para que se ejecute cada vez que se guarde un archivo
+            entry: './src/js/app.js',// Archivo de entrada
+        }))
+        .pipe(sourcemaps.init())
+        // .pipe(concat('bundle.js'))
+        .pipe(terser())
+        .pipe(sourcemaps.write('.'))
+        .pipe(rename({ suffix: '.min' }))
+        .pipe(dest('./public/build/js'))
 }
 
 function imagenes() {

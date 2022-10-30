@@ -146,6 +146,13 @@ class ActiveRecord {
         return array_shift( $resultado ) ;
     }
 
+    // Retornalos los registro por un orden
+    public static function ordenar($columna, $orden) {
+        $query = "SELECT * FROM " . static::$tabla . " ORDER BY ${columna} ${orden} ";
+        $resultado = self::consultarSQL($query);
+        return $resultado;
+    }
+
     // Busqueda Where con Múltiples opciones
     public static function whereArray($array = []) {
         $query = "SELECT * FROM " . static::$tabla . " WHERE ";
@@ -159,19 +166,22 @@ class ActiveRecord {
         return $resultado;
     }
 
-    // Busqueda Where con Múltiples opciones y Columnas
-    public static function whereArrayColumnas($columnas = [],$array = []) {
+    // Busqueda Where que trae columnas especificas y registros especificos con el id
+    public static function whereArrayColumnas($columnas = [],$ids = []) {
         $columnas = implode(', ', $columnas);
         $query = "SELECT ${columnas} FROM " . static::$tabla . " WHERE ";
-        $array = implode(', ', $array);
-        $query .= "id IN (${array})";
+        $ids = implode(', ', $ids);
+        $query .= "id IN (${ids})";
         $resultado = self::consultarSQL($query);
         return $resultado;
     }
 
     // Traer un total de registro de una tabla
-    public static function total() {
+    public static function total($columna = '', $valor = '') {
         $query = "SELECT COUNT(*) FROM " . static::$tabla;
+        if($columna !== '' && $valor !== '') {
+            $query .= " WHERE ${columna} = '${valor}'";
+        }
         $resultado = self::$db->query($query);
         $total = $resultado->fetch_array();
         return array_shift($total);

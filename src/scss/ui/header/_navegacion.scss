@@ -6,18 +6,18 @@
     flex-direction: column;
     @include m.desktop {
         flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
+        // align-items: center;
     }
 
     &__enlace {
         color: v.$blanco;
-        font-size: 2.2rem;
+        font-size: 2rem;
         padding: 2rem;
         font-weight: v.$black;
         text-transform: uppercase;
         text-align: center;
 
+        &--actual,
         &:hover {
             background-color: v.$blanco;
             color: v.$azul;

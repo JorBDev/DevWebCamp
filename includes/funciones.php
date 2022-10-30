@@ -15,16 +15,21 @@ function s($html) : string {
     return $s;
 }
 function pagina_actual($path) : bool {
-    return str_contains($_SERVER['PATH_INFO'],$path) ? true : false;
+    return str_contains($_SERVER['PATH_INFO'] ?? '/',$path) ?? '' ? true : false;
 }
 
 function is_auth(): bool {
-    session_start();
-    // debuguear($_SESSION);
+    if(!isset($_SESSION)) session_start();
     return isset($_SESSION['nombre']) && !empty($_SESSION);
 }
 
 function is_admin() : bool {
-    session_start();
+    if (!isset($_SESSION)) session_start();
     return isset($_SESSION['admin']) && !empty($_SESSION['admin']);
+}
+
+function aos_animacion() : void {
+    $animaciones = ['fade-up','fade-down','fade-right','fade-left','flip-right','flip-left','zoom-in','zoom-in-up','zoom-in-down','zoom-out'];
+    $random = array_rand($animaciones);
+    echo ' data-aos="' . $animaciones[$random] .'" ';
 }
