@@ -53,6 +53,13 @@ class PaginasController {
         ]);
     }
 
+    public static function error(Router $router) {
+
+        $router->render('paginas/error', [
+            'titulo' => 'Página no encontrada',
+        ]);
+    }
+
     // Funcion para formatear los eventos
     public static function formatearEventos($eventos) {
 
