@@ -2,15 +2,16 @@
 
 require_once __DIR__ . '/../includes/app.php';
 
+use MVC\Router;
 use Controllers\APIEventos;
 use Controllers\APIPonentes;
-use MVC\Router;
 use Controllers\AuthController;
-use Controllers\DashBoardController;
 use Controllers\EventosController;
 use Controllers\PaginasController;
-use Controllers\PonentesController;
 use Controllers\RegalosController;
+use Controllers\PonentesController;
+use Controllers\RegistroController;
+use Controllers\DashBoardController;
 use Controllers\RegistradosController;
 
 $router = new Router();
@@ -61,6 +62,10 @@ $router->get('/api/ponentes', [APIPonentes::class, 'index']);
 $router->get('/admin/registrados', [RegistradosController::class, 'index']);
 
 $router->get('/admin/regalos', [RegalosController::class, 'index']);
+
+// Resgistro de usuarios
+$router->get('/finalizar-registro',[RegistroController::class, 'crear']);
+$router->post('/finalizar-registro/gratis',[RegistroController::class, 'gratis']);
 
 // Área Pública
 $router->get('/', [PaginasController::class, 'index']);
