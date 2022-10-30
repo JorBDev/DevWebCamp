@@ -4,22 +4,22 @@ include_once __DIR__ . '/conferencias.php';
 
 <section class="resumen">
     <div class="resumen__grid">
-        <div class="resumen__bloque">
+        <div <?php aos_animacion(); ?> class="resumen__bloque">
             <p class="resumen__texto resumen__texto--numero"><?php echo $ponentesTotal; ?></p>
             <p class="resumen__texto">Speakers</p>
         </div>
 
-        <div class="resumen__bloque">
+        <div <?php aos_animacion(); ?> class="resumen__bloque">
             <p class="resumen__texto resumen__texto--numero"><?php echo $conferenciasTotal; ?></p>
             <p class="resumen__texto">Conferencias</p>
         </div>
 
-        <div class="resumen__bloque">
+        <div <?php aos_animacion(); ?> class="resumen__bloque">
             <p class="resumen__texto resumen__texto--numero"><?php echo $workshopsTotal; ?></p>
             <p class="resumen__texto">Workshops</p>
         </div>
 
-        <div class="resumen__bloque">
+        <div <?php aos_animacion(); ?> class="resumen__bloque">
             <p class="resumen__texto resumen__texto--numero">500</p>
             <p class="resumen__texto">Asistentes</p>
         </div>
@@ -33,7 +33,7 @@ include_once __DIR__ . '/conferencias.php';
 
     <div class="speakers__grid">
         <?php foreach ($ponentes as $ponente) { ?>
-            <div class="speaker">
+            <div <?php aos_animacion(); ?> class="speaker">
                 <picture>
                     <source srcset="img/speakers/<?php echo $ponente->imagen  ?>.webp" type="image/webp">
                     <source srcset="img/speakers/<?php echo $ponente->imagen  ?>.png" type="image/png">
@@ -83,17 +83,17 @@ include_once __DIR__ . '/conferencias.php';
     <p class="boletos__descripcion">Precios para DevWebCamp</p>
 
     <div class="boletos__grid">
-        <div class="boleto boleto--presencial">
+        <div <?php aos_animacion(); ?> class="boleto boleto--presencial">
             <h4 class="boleto__logo">&#60;DevWebCamp /></h4>
             <p class="boleto__plan">Presencial</p>
             <p class="boleto__precio">$199</p>
         </div>
-        <div class="boleto boleto--virtual">
+        <div <?php aos_animacion(); ?> class="boleto boleto--virtual">
             <h4 class="boleto__logo">&#60;DevWebCamp /></h4>
             <p class="boleto__plan">Vitual</p>
             <p class="boleto__precio">$49</p>
         </div>
-        <div class="boleto boleto--gratis">
+        <div <?php aos_animacion(); ?> class="boleto boleto--gratis">
             <h4 class="boleto__logo">&#60;DevWebCamp /></h4>
             <p class="boleto__plan">Gratis</p>
             <p class="boleto__precio">Gratis - $0</p>
