@@ -4,6 +4,7 @@ namespace Controllers;
 
 use MVC\Router;
 use Model\Registro;
+use Model\Usuario;
 
 class RegistroController {
 
@@ -34,5 +35,38 @@ class RegistroController {
                 header('Location: /boleto?id=' . urlencode($registro->token));
             }
         }
+    }
+
+    public static function boleto(Router $router) {
+
+        // Validar que el token sea valido
+        $token = $_GET['id'];
+        if(!$token || !strlen($token) === 8) header('Location: /');
+
+        // buscarlo en la base de datos
+        $registro = Registro::where('token',$token);
+        if(!$registro) header('Location: /');
+
+        // Diccionario de paquetes
+        $paquete = [
+            1 => 'Presencial',
+            2 => 'Virtual',
+            3 => 'Gratis',
+        ];
+        // Usuario que realizo el registro
+        $usuario = Usuario::find($registro->usuario_id);
+
+        // Arreglo con los datos del boleto
+        $boleto = [
+            'id' => $registro->id,
+            'token' => $registro->token,
+            'paquete' => $paquete[$registro->paquete_id],
+            'usuario' => $usuario->nombre . ' ' . $usuario->apellido,
+        ];
+
+        $router->render('registro/boleto', [
+            'titulo' => 'Asistencia a DevWebCamp',
+            'boleto' => $boleto
+        ]);
     }
 }
