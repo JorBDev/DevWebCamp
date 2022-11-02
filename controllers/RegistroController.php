@@ -3,8 +3,9 @@
 namespace Controllers;
 
 use MVC\Router;
-use Model\Registro;
+use Model\Evento;
 use Model\Usuario;
+use Model\Registro;
 
 class RegistroController {
 
@@ -110,5 +111,23 @@ class RegistroController {
                 ]);
             }
         }
+    }
+
+    public static function conferencias(Router $router){
+        if(!is_auth()) header('Location: /login');
+
+        // Valudar que el usuario tenga el plan presencial
+        $usuario_id = $_SESSION['id'];
+        $registro = Registro::where('usuario_id', $usuario_id);
+
+        if($registro->paquete_id !== '1') header('Location: /');
+
+        $eventos = Evento::ordenar('hora_id','ASC');
+        $eventosFormateados = PaginasController::formatearEventos($eventos);
+
+        $router->render('registro/conferencias', [
+            'titulo' => 'Elige Worshops y Conferencias',
+            'eventos' => $eventosFormateados
+        ]);
     }
 }

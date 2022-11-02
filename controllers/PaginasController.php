@@ -18,7 +18,6 @@ class PaginasController {
         // Obtener todos los ponentes
         $ponentes = Ponente::all();
 
-
         $router->render('paginas/index', [
             'titulo' => 'Inicio',
             'eventos' => $eventos_formateados,
@@ -65,11 +64,13 @@ class PaginasController {
 
         $eventos_formateados = [];
         $evento_formateado = [
+            'id' => '',
             'titulo' => '',
             'dia' => '',
             'hora' => '',
             'categoria' => '',
             'descripcion' => '',
+            'disponibles' => '',
             'ponente' => [
                 'nombre' => '',
                 'apellido' => '',
@@ -129,8 +130,10 @@ class PaginasController {
             $evento_formateado['ponente']['imagen'] = $evento->ponente->imagen;
 
             // Informacion Evento
+            $evento_formateado['id'] = $evento->id;
             $evento_formateado['titulo'] = $evento->nombre;
             $evento_formateado['descripcion'] = $evento->descripcion;
+            $evento_formateado['disponibles'] = $evento->disponibles;
             $evento_formateado['hora'] = $hora[$evento->hora_id];
 
             //Retornar el nombre del array y el dia y categoria del evento formateado
