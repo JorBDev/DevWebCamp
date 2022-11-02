@@ -4,6 +4,7 @@ namespace Controllers;
 
 use MVC\Router;
 use Model\Evento;
+use Model\Regalo;
 use Model\Usuario;
 use Model\Registro;
 
@@ -124,10 +125,13 @@ class RegistroController {
 
         $eventos = Evento::ordenar('hora_id','ASC');
         $eventosFormateados = PaginasController::formatearEventos($eventos);
+        $regalos = new Regalo();
+        $regalos = $regalos->getRegalos();
 
         $router->render('registro/conferencias', [
             'titulo' => 'Elige Worshops y Conferencias',
-            'eventos' => $eventosFormateados
+            'eventos' => $eventosFormateados,
+            'regalos' => $regalos,
         ]);
     }
 }
