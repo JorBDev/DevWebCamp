@@ -66,6 +66,7 @@ $router->get('/admin/regalos', [RegalosController::class, 'index']);
 // Resgistro de usuarios
 $router->get('/finalizar-registro',[RegistroController::class, 'crear']);
 $router->post('/finalizar-registro/gratis',[RegistroController::class, 'gratis']);
+$router->post('/finalizar-registro/presencial',[RegistroController::class, 'presencial']);
 
 // Boleto virtual
 $router->get('/boleto', [RegistroController::class, 'boleto']);

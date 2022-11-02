@@ -84,4 +84,31 @@ class RegistroController {
             'boleto' => $boleto
         ]);
     }
+
+    public static function presencial(){
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            if (!is_auth()) header('Location: /login');
+
+            // Validar que post no este vacio
+            if(empty($_POST)){
+                echo json_encode([]);
+                return;
+            }
+            // Crear el registro
+            $datos = $_POST;
+            $datos['token'] = substr(md5(uniqid(rand(), true)), 0, 8);
+            $datos['usuario_id'] = $_SESSION['id'];
+
+            try {
+                $registro = new Registro($datos);
+                $resultado = $registro->guardar();
+                echo json_encode($resultado);
+
+            } catch (\Throwable $th) {
+                echo json_encode([
+                    'error' => $th->getMessage()
+                ]);
+            }
+        }
+    }
 }

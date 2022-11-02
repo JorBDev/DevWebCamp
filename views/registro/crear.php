@@ -66,7 +66,7 @@
             createOrder: function(data, actions) {
                 return actions.order.create({
                     purchase_units: [{
-                        "description": "Pago Presencial DevWebCamp",
+                        "description": "1",
                         "amount": {
                             "currency_code": "USD",
                             "value": 199
@@ -81,12 +81,35 @@
                     // Full available details
                     console.log('Capture result', orderData, JSON.stringify(orderData, null, 2));
 
-                    // Show a success message within this page, e.g.
-                    const element = document.getElementById('paypal-button-container');
-                    element.innerHTML = '';
-                    element.innerHTML = '<h3>Thank you for your payment!</h3>';
 
-                    // Or go to another URL:  actions.redirect('thank_you.html');
+
+                    // Almacenamos los datos en la base de datos
+                    const datos = new FormData();
+                    datos.append('paquete_id', orderData.purchase_units[0].description);
+                    datos.append('pago_id', orderData.purchase_units[0].payments.captures[0].id);
+
+                    fetch('/finalizar-registro/presencial', {
+                            method: 'POST',
+                            body: datos
+                        })
+                        .then(respuesta => respuesta.json())
+                        .then(data => {
+                            if (data.resultado) {
+                                setTimeout(function() {
+                                    // Redireccionar al usuario
+                                    window.location.href = "/finalizar-registro/conferencias";
+                                }, 2800);
+                                const element = document.getElementById('paypal-button-container');
+                                element.innerHTML = '';
+                                element.innerHTML = '<h3>¡Gracias por tu compra!</h3>';
+                                element.innerHTML += '<p>Redireccionando...</p>';
+                            }
+                        })
+                        .catch(error => {
+                            console.log(error);
+                        })
+
+
 
                 });
             },
