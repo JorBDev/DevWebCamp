@@ -1,4 +1,3 @@
-
 <h2 class="pagina__heading"><?php echo $titulo; ?></h2>
 <p class="pagina__descripcion">Elíge hasta 5 eventos para asistir de forma presencial.</p>
 
@@ -12,9 +11,34 @@
                 <?php include __DIR__ . '/evento.php'; ?>
             <?php } ?>
         </div>
+
+        <p class="eventos-registro__fecha">Sábado 29 de Octubre</p>
+        <div class="eventos-registro__grid">
+            <?php foreach ($eventos['conferencias_s'] as $evento) { ?>
+                <?php include __DIR__ . '/evento.php'; ?>
+            <?php } ?>
+        </div>
+
+        <h3 class="eventos-registro__heading--workshops">&lt;Workshops /></h3>
+        <p class="eventos-registro__fecha">Viernes 28 de Octubre</p>
+
+        <div class="eventos-registro__grid eventos--workshops">
+            <?php foreach ($eventos['workshops_v'] as $evento) { ?>
+                <?php include __DIR__ . '/evento.php'; ?>
+            <?php } ?>
+        </div>
+
+        <p class="eventos-registro__fecha">Sábado 29 de Octubre</p>
+        <div class="eventos-registro__grid eventos--workshops">
+            <?php foreach ($eventos['workshops_s'] as $evento) { ?>
+                <?php include __DIR__ . '/evento.php'; ?>
+            <?php } ?>
+        </div>
     </main>
 
     <aside class="registro">
-            <h2 class="registro__heading">Tu Registro</h2>
+        <h2 class="registro__heading">Tu Registro</h2>
+
+        <div class="registro__resumen" id="registro-resumen"></div>
     </aside>
 </div>
