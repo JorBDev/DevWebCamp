@@ -1,8 +1,13 @@
 import Swal from 'sweetalert2';
 
 (function () {
+    const resumenEventos = document.querySelector('#registro-resumen');
+    if (!resumenEventos) return;
+
     let eventos = [];
     const eventoBoton = document.querySelectorAll('.evento__agregar');
+    const formularioRegistro = document.querySelector('#registro')
+    formularioRegistro.addEventListener('submit', submitFormulario);
 
     eventoBoton.forEach(boton => {
         boton.addEventListener('click', seleccionarEvento);
@@ -37,8 +42,6 @@ import Swal from 'sweetalert2';
     }
 
     function mostrarEventos() {
-        const resumenEventos = document.querySelector('#registro-resumen');
-
         // Limpiar el HTML de los eventos anteriores
         limpiarHTML(resumenEventos);
 
@@ -80,6 +83,26 @@ import Swal from 'sweetalert2';
         while (etiqueta.firstChild) {
             etiqueta.firstChild.remove();
         }
+    }
+
+    function submitFormulario(e) {
+        e.preventDefault();
+
+        // Obtener el regalo
+        const regaloId = document.querySelector('#regalo').value;
+        const eventosId = eventos.map(evento => evento.id);
+
+        if (eventosId.length === 0 || regaloId === '') {
+            Swal.fire({
+                title: 'Error',
+                text: 'Elige al menos 1 evento y un regalo',
+                icon: 'error',
+                confirmButtonText: 'Ok'
+            });
+            return;
+        }
+
+        console.log('Registrando...');
     }
 
 })();
