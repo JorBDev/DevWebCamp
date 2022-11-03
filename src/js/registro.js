@@ -9,9 +9,9 @@ import Swal from 'sweetalert2';
     const formularioRegistro = document.querySelector('#registro')
     formularioRegistro.addEventListener('submit', submitFormulario);
 
-    eventoBoton.forEach(boton => {
-        boton.addEventListener('click', seleccionarEvento);
-    });
+    eventoBoton.forEach(boton => boton.addEventListener('click', seleccionarEvento));
+
+    mostrarEventos();
 
     function seleccionarEvento(e) {
 
@@ -35,8 +35,6 @@ import Swal from 'sweetalert2';
             titulo: boton.parentElement.querySelector('.evento__nombre').textContent.trim(),
         }];
 
-
-
         // Mostrar los eventos seleccionados
         mostrarEventos();
     }
@@ -44,6 +42,14 @@ import Swal from 'sweetalert2';
     function mostrarEventos() {
         // Limpiar el HTML de los eventos anteriores
         limpiarHTML(resumenEventos);
+
+        if (eventos.length === 0) {
+            const noRegistro = document.createElement('P');
+            noRegistro.textContent = 'No hay eventos seleccionados, añade hasta 5 eventos de tu interés';
+            noRegistro.classList.add('registro__texto');
+            resumenEventos.appendChild(noRegistro);
+            return;
+        }
 
         eventos.forEach(evento => {
             const eventoDOM = document.createElement('DIV');
@@ -85,24 +91,36 @@ import Swal from 'sweetalert2';
         }
     }
 
-    function submitFormulario(e) {
+    async function submitFormulario(e) {
         e.preventDefault();
 
-        // Obtener el regalo
+        // Obtener el regalo seleccionado y los eventos seleccionados
         const regaloId = document.querySelector('#regalo').value;
         const eventosId = eventos.map(evento => evento.id);
 
         if (eventosId.length === 0 || regaloId === '') {
             Swal.fire({
                 title: 'Error',
-                text: 'Elige al menos 1 evento y un regalo',
+                text: 'Elige al menos un evento y un regalo',
                 icon: 'error',
                 confirmButtonText: 'Ok'
             });
             return;
         }
 
-        console.log('Registrando...');
+        // Objeto de formdata
+        const datos = new FormData();
+        datos.append('eventos', eventosId);
+        datos.append('regalo_', regaloId);
+
+        const url = '/finalizar-registro/conferencias';
+        const respuesta = await fetch(url, {
+            method: 'POST',
+            body: datos
+        });
+        const resultado = await respuesta.json();
+        console.log(resultado);
+
     }
 
 })();

@@ -68,6 +68,7 @@ $router->get('/finalizar-registro',[RegistroController::class, 'crear']);
 $router->post('/finalizar-registro/gratis',[RegistroController::class, 'gratis']);
 $router->post('/finalizar-registro/presencial',[RegistroController::class, 'presencial']);
 $router->get('/finalizar-registro/conferencias',[RegistroController::class, 'conferencias']);
+$router->post('/finalizar-registro/conferencias',[RegistroController::class, 'conferencias']);
 
 // Boleto virtual
 $router->get('/boleto', [RegistroController::class, 'boleto']);
