@@ -111,7 +111,7 @@ import Swal from 'sweetalert2';
         // Objeto de formdata
         const datos = new FormData();
         datos.append('eventos', eventosId);
-        datos.append('regalo_', regaloId);
+        datos.append('regalo_id', regaloId);
 
         const url = '/finalizar-registro/conferencias';
         const respuesta = await fetch(url, {
@@ -119,8 +119,23 @@ import Swal from 'sweetalert2';
             body: datos
         });
         const resultado = await respuesta.json();
-        console.log(resultado);
 
+        if (resultado.resultado) {
+            Swal.fire(
+                'Registro Completado',
+                'Tus conferencias se han almacenado, te esperamos el día del evento',
+                'success',
+            ).then(() => {
+                location.href = `/boleto?id=${resultado.token}`;
+            });
+        } else {
+            Swal.fire({
+                title: 'Error',
+                text: ( resultado.mensaje) ? resultado.mensaje : 'Hubo un error, intenta de nuevo',
+                icon: 'error',
+                confirmButtonText: 'Ok'
+            }).then(() => location.reload());
+        }
     }
 
 })();

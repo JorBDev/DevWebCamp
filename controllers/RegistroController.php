@@ -4,6 +4,7 @@ namespace Controllers;
 
 use MVC\Router;
 use Model\Evento;
+use Model\EventosRegistros;
 use Model\Regalo;
 use Model\Usuario;
 use Model\Registro;
@@ -14,10 +15,14 @@ class RegistroController {
 
         if(!is_auth()) header('Location: /');
 
-        // Verificar si el usuario ya eligio un plan
+        // Verificar si el usuario ya esta registrado
         $registro = Registro::where('usuario_id', $_SESSION['id']);
         if(isset($registro) && $registro->paquete_id === "3") {
             header('Location: /boleto?id=' . urlencode($registro->token));
+        }
+
+        if($registro->paquete_id === "1") {
+            header('Location: /finalizar-registro/conferencias');
         }
 
         $router->render('registro/crear', [
@@ -123,6 +128,9 @@ class RegistroController {
 
         if($registro->paquete_id !== '1') header('Location: /');
 
+        // Redireccionar  a boleto virtual en caso de haber finalizado el registro
+        if(isset($registro->regalo_id)) header('Location: /boleto?id=' . urlencode($registro->token));
+
         $eventos = Evento::ordenar('hora_id','ASC');
         $eventosFormateados = PaginasController::formatearEventos($eventos);
         $regalos = new Regalo();
@@ -151,7 +159,10 @@ class RegistroController {
 
                 // Comprobar que el evento exista y que tenga cupo
                 if(!isset($evento) || $evento->disponibles === "0") {
-                    echo json_encode(['resultado' => false]);
+                    echo json_encode([
+                        'resultado' => false,
+                        'mensaje' => 'Hay uno o varios eventos que no existen o ya no tienen cupo'
+                    ]);
                     return;
                 }
 
@@ -163,7 +174,33 @@ class RegistroController {
                 $evento->guardar();
 
                 // Almacenar el registro
+                $datos = [
+                    'evento_id' => (int) $evento->id,
+                    'registro_id' => (int) $registro->id
+                ];
+
+                $registro_usuario = new EventosRegistros($datos);
+                $registro_usuario->guardar();
             }
+
+            // Almacenar el Regalo
+            $registro->sincronizar([
+                'regalo_id' => (int) $_POST['regalo_id']
+            ]);
+            $resultado = $registro->guardar();
+
+            if($resultado) {
+                echo json_encode([
+                    'resultado' => $resultado,
+                    'token' => $registro->token
+                ]);
+            }else{
+                echo json_encode([
+                    'resultado' => false,
+                    'mensaje' => 'Hubo un error al guardar el registro'
+                ]);
+            }
+            return;
         }
 
         $router->render('registro/conferencias', [

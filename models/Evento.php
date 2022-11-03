@@ -2,8 +2,6 @@
 
 namespace Model;
 
-use LengthException;
-
 class Evento extends ActiveRecord {
     protected static $tabla = 'eventos';
     protected static $columnasDB = ['id', 'nombre', 'descripcion', 'disponibles', 'categoria_id', 'dia_id','hora_id','ponente_id'];
