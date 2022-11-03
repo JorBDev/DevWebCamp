@@ -4,8 +4,8 @@ function debuguear($variable) : string {
     $variables = func_get_args();
     foreach($variables as $valor){
         echo "<pre>";
-        print_r($valor);
-        // var_dump($valor);
+        // print_r($valor);
+        var_dump($valor);
         echo "</pre>";
     }
     exit;

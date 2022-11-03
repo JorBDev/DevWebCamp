@@ -12,17 +12,22 @@ use Model\Registro;
 class RegistroController {
 
     public static function crear(Router $router) {
-
-        if(!is_auth()) header('Location: /');
+        if(!is_auth()) {
+            header('Location: /');
+            die();
+        }
 
         // Verificar si el usuario ya esta registrado
         $registro = Registro::where('usuario_id', $_SESSION['id']);
-        if(isset($registro) && $registro->paquete_id === "3") {
+
+        if(isset($registro) && ($registro->paquete_id === "3" || $registro->paquete_id === "2")){
             header('Location: /boleto?id=' . urlencode($registro->token));
+            die();
         }
 
-        if($registro->paquete_id === "1") {
+        if(isset($registro) && $registro->paquete_id === "1") {
             header('Location: /finalizar-registro/conferencias');
+            die();
         }
 
         $router->render('registro/crear', [
@@ -33,11 +38,12 @@ class RegistroController {
     public static function gratis() {
         if($_SERVER['REQUEST_METHOD'] === 'POST') {
             if(!is_auth()) header('Location: /login');
-
             // Verificar si el usuario ya eligio un plan
             $registro = Registro::where('usuario_id', $_SESSION['id']);
+
             if (isset($registro) && $registro->paquete_id === "3") {
                 header('Location: /boleto?id=' . urlencode($registro->token));
+                die();
             }
 
             $token = substr( md5(uniqid(rand(), true)), 0, 8);
@@ -49,12 +55,12 @@ class RegistroController {
                 'token' => $token,
                 'usuario_id' => $_SESSION['id']
             );
-
             $registro = new Registro($datos);
             $resultado = $registro->guardar();
 
             if($resultado){
                 header('Location: /boleto?id=' . urlencode($registro->token));
+                die();
             }
         }
     }
@@ -63,11 +69,17 @@ class RegistroController {
 
         // Validar que el token sea valido
         $token = $_GET['id'];
-        if(!$token || !strlen($token) === 8) header('Location: /');
+        if(!$token || !strlen($token) === 8) {
+            header('Location: /');
+            die();
+        }
 
         // buscarlo en la base de datos
         $registro = Registro::where('token',$token);
-        if(!$registro) header('Location: /');
+        if(!$registro) {
+            header('Location: /');
+            die();
+        }
 
         // Diccionario de paquetes
         $paquete = [
@@ -99,7 +111,7 @@ class RegistroController {
             // Validar que post no este vacio
             if(empty($_POST)){
                 echo json_encode([]);
-                return;
+                die();
             }
             // Crear el registro
             $datos = $_POST;
@@ -120,16 +132,26 @@ class RegistroController {
     }
 
     public static function conferencias(Router $router){
-        if(!is_auth()) header('Location: /login');
+        if(!is_auth()) {
+            header('Location: /login');
+            die();
+        }
 
-        // Valudar que el usuario tenga el plan presencial
+        // Validar que el usuario tenga el plan presencial
         $usuario_id = $_SESSION['id'];
         $registro = Registro::where('usuario_id', $usuario_id);
 
-        if($registro->paquete_id !== '1') header('Location: /');
+        // Validamos que si exista el registro
+        if(!$registro) {
+            header('Location: /finalizar-registro');
+            die();
+        }
 
-        // Redireccionar  a boleto virtual en caso de haber finalizado el registro
-        if(isset($registro->regalo_id)) header('Location: /boleto?id=' . urlencode($registro->token));
+        // Validamos que el registro sea presencial y que no haya registrado eventos
+        if($registro->paquete_id === '1' && (isset($registro->regalo_id) || !empty($registro->regalo_id))) {
+            header('Location: /boleto?id=' . urlencode($registro->token));
+            die();
+        }
 
         $eventos = Evento::ordenar('hora_id','ASC');
         $eventosFormateados = PaginasController::formatearEventos($eventos);
@@ -142,14 +164,14 @@ class RegistroController {
             // Validamos que los eventos no esten vacios
             if(empty($eventos)) {
                 echo json_encode(['resultado' => false]);
-                return;
+                die();
             }
 
             // Obtener registro del usuario
             $registro = Registro::where('usuario_id', $_SESSION['id']);
             if(!isset($registro) || $registro->paquete_id !== '1') {
                 echo json_encode(['resultado' => false]);
-                return;
+                die();
             }
 
             $eventos_array = [];
@@ -163,7 +185,7 @@ class RegistroController {
                         'resultado' => false,
                         'mensaje' => 'Hay uno o varios eventos que no existen o ya no tienen cupo'
                     ]);
-                    return;
+                    die();
                 }
 
                 $eventos_array[] = $evento;
@@ -200,7 +222,7 @@ class RegistroController {
                     'mensaje' => 'Hubo un error al guardar el registro'
                 ]);
             }
-            return;
+            die();
         }
 
         $router->render('registro/conferencias', [
