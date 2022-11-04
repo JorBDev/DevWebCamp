@@ -28,6 +28,7 @@
         </main>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js" integrity="sha256-+8RZJua0aEWg+QVVKg4LEzEEm/8RFez5Tb4JBNiV5xA=" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="/build/js/main.min.js" defer></script>
 </body>
 

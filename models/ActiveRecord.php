@@ -195,6 +195,20 @@ class ActiveRecord {
         return array_shift($total);
     }
 
+    // Total de Registro con un Array Where
+    public static function totalArray($array = []) {
+        $query = "SELECT COUNT(*) FROM " . static::$tabla . " WHERE ";
+        foreach ($array as $key => $value) {
+            $query .= " ${key} = '${value}'";
+            if ($key !== array_key_last($array)) {
+                $query .= " AND ";
+            }
+        }
+        $resultado = self::$db->query($query);
+        $total = $resultado->fetch_array();
+        return array_shift($total);
+    }
+
     // crea un nuevo registro
     public function crear() {
         // Sanitizar los datos
