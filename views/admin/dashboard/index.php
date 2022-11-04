@@ -19,5 +19,30 @@
 
             <p class="bloque__texto--cantidad">$ <?php echo $ingresos; ?></p>
         </div>
+
+        <div class="bloque">
+            <h3 class="bloque__heading">Eventos Con Menos Lugares Disponibles</h3>
+
+            <?php foreach ($menosDisponibles as $evento) { ?>
+                <div class="bloque__contenido">
+                    <p class="bloque__texto">
+                        <?php echo $evento->nombre . " - " . $evento->disponibles . " lugares disponibles"; ?>
+                    </p>
+                </div>
+            <?php } ?>
+        </div>
+
+        <div class="bloque">
+            <h3 class="bloque__heading">Eventos Con Mas Lugares Disponibles</h3>
+
+            <?php foreach ($masDisponibles as $evento) { ?>
+                <div class="bloque__contenido">
+                    <p class="bloque__texto">
+                        <?php echo $evento->nombre . " - " . $evento->disponibles . " lugares disponibles"; ?>
+                    </p>
+                </div>
+            <?php } ?>
+        </div>
+
     </div>
 </main>

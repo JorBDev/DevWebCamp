@@ -3,6 +3,7 @@
 namespace Controllers;
 
 use MVC\Router;
+use Model\Evento;
 use Model\Usuario;
 use Model\Registro;
 
@@ -22,10 +23,16 @@ class DashBoardController{
 
         $ingresos = (($virtuales * 46.05) + ($presenciales * 187.95));
 
+        // Obtener eventos con más y menos lugares disponibles
+        $menosDisponibles = Evento::ordenarLimite('disponibles', 'ASC', 5);
+        $masDisponibles = Evento::ordenarLimite('disponibles', 'DESC', 5);
+
         $router->render('admin/dashboard/index',[
             'titulo' => 'Panel de Administración',
             'registros' => $registros,
             'ingresos' => $ingresos,
+            'menosDisponibles' => $menosDisponibles,
+            'masDisponibles' => $masDisponibles
         ]);
     }
 }
