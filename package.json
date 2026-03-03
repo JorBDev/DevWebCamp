@@ -34,5 +34,10 @@
     "sweetalert2": "^11.6.5",
     "swiper": "^8.4.4",
     "webpack-stream": "^7.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "sharp": "0.33.2"
+    }
   }
 }
